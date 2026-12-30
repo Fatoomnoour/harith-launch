@@ -190,7 +190,7 @@ h1 em{font-style:normal;font-weight:800;color:#e9b44c}
     <pattern id="leds" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#000" fill-opacity=".38"/><circle cx="1.5" cy="1.5" r="1.05" fill="#000" fill-opacity="1"/></pattern>
     <mask id="ledMask"><rect width="480" height="290" fill="#fff"/><rect x="10" y="10" width="460" height="270" fill="url(#ledHoles)"/></mask>
     <pattern id="ledHoles" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#6a6a6a"/><circle cx="1.5" cy="1.5" r="1.1" fill="#fff"/></pattern>
-    <filter id="glow" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="glow" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     <linearGradient id="scanG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfe0ff" stop-opacity="0"/><stop offset=".5" stop-color="#eef4ff" stop-opacity=".85"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/></linearGradient>
     <clipPath id="panelClip"><rect x="10" y="10" width="460" height="270" rx="2"/></clipPath>
    </defs>
@@ -409,7 +409,7 @@ const R = (a,b) => a + Math.random()*(b-a);
 function rain(n, ms){
  if(reduce) return;
  for(let i=0;i<n;i++){
-  const kind = Math.random() < .12 ? 'ribbon' : (Math.random() < .18 ? 'glint' : 'foil');
+  const kind = Math.random() < .09 ? 'ribbon' : (Math.random() < .18 ? 'glint' : 'foil');
   parts.push({kind, x:R(-20, W+20), y:R(-40,-10) - Math.random()*ms*0.12, vx:R(-.4,.4), vy:R(1.1,2.2),
    w:R(5,9), h:R(9,15), rot:R(0,6.28), vr:R(-.05,.05), ph:R(0,6.28), vph:R(.06,.16), sway:R(.6,1.6), swph:R(0,6.28),
    c:GOLD[Math.floor(Math.random()*GOLD.length)], len:R(50,95), life:0, max:9999});
@@ -504,7 +504,7 @@ function launch(){
  notes.forEach((n,i)=>at(4600 + i*1300, ()=>addNote(n,i)));
  at(9800, ()=>{ [...$('notes').children].forEach((n,i)=>setTimeout(()=>n.classList.add('out'), i*90)); });
  at(9200, countKpis);
- at(10700, ()=>{ $('notes').innerHTML=''; swap(); [523,659,784,1047].forEach((f,i)=>tone(f,1.8,.035,i*.18)); rain(160, 4200); save('done'); loopSlides(); });
+ at(10700, ()=>{ $('notes').innerHTML=''; swap(); [523,659,784,1047].forEach((f,i)=>tone(f,1.8,.035,i*.18)); rain(120, 4200); save('done'); loopSlides(); });
  at(11000, ()=>burst(W*.26, H*.14));
  at(11700, ()=>burst(W*.74, H*.10));
  at(12500, ()=>burst(W*.5, H*.18, 90));
@@ -529,7 +529,7 @@ function showDone(){
 }
 $('replay').addEventListener('click', ()=>{
  timers.forEach(clearTimeout); timers = []; clearInterval(slideT); if(slide===1) swap(); fxClear(); padStop();
- $('final').classList.remove('on'); $('notes').innerHTML = ''; $('kpis').classList.remove('on');
+ $('final').classList.remove('on'); $('notes').innerHTML = ''; $('kpis').style.transition = 'none'; $('kpis').classList.remove('on'); requestAnimationFrame(()=>$('kpis').style.transition = '');
  kpis.forEach((k,i)=>{ $('kv'+i).textContent='٠٪'; $('kb'+i).style.width='0'; });
  $('world').className = ''; $('launch').classList.remove('gone');
  launched = false; p = 0; paintBtn(); save('start');
