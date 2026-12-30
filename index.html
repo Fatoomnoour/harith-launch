@@ -384,7 +384,7 @@ function down(e){
  if(launched) return;
  if(e && e.pointerId !== undefined){ e.preventDefault(); try{ btn.setPointerCapture(e.pointerId); }catch(_){} }
  if(holding) return;
- holding = true; btn.classList.add('hold'); humStart();
+ holding = true; btn.classList.add('hold');
  last = performance.now(); if(!raf) raf = requestAnimationFrame(loop);
 }
 function up(){
@@ -493,7 +493,7 @@ function countKpis(){
 }
 function launch(){
  launched = true; save('show');
- boom(); setTimeout(padStart, 700);
+ boom();
  $('flash').classList.remove('go'); void $('flash').offsetWidth; $('flash').classList.add('go');
  $('launch').classList.add('gone');
  const w = $('world'); w.className = ''; void w.offsetWidth;
